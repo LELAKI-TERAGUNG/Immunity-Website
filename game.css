@@ -1,0 +1,309 @@
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #000000;
+
+    font-family: Arial, sans-serif;
+
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+
+/* =================================
+   GAME HEADER
+================================= */
+
+.game-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    background: #ffffff;
+
+    padding: 12px 30px;
+
+    border-bottom: 4px solid #C80003;
+
+    gap: 15px;
+
+    z-index: 10;
+}
+
+.game-header h1 {
+    font-size: 20px;
+    font-weight: 800;
+
+    color: #151515;
+
+    text-align: center;
+}
+
+.game-header h1 span {
+    color: #C80003;
+}
+
+
+/* =================================
+   GAME BUTTONS
+================================= */
+
+.game-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #C80003;
+
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    padding: 12px 20px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* BUTTON HOVER */
+
+.game-button:hover {
+    background: #940002;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px #C8000340;
+}
+
+
+/* BUTTON CLICK */
+
+.game-button:active {
+    transform: scale(0.95);
+}
+
+
+/* =================================
+   GODOT GAME CONTAINER
+================================= */
+
+.game-container {
+    flex: 1;
+
+    width: 100%;
+    min-height: 0;
+
+    position: relative;
+
+    background: #000000;
+
+    overflow: hidden;
+
+    animation: gameEnter 0.8s ease both;
+}
+
+
+/* GODOT GAME DISPLAY */
+
+#godot-game {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+
+    background: #000000;
+}
+
+
+/* =================================
+   FULLSCREEN MODE
+================================= */
+
+#godot-game:fullscreen {
+    width: 100vw;
+    height: 100vh;
+
+    background: black;
+}
+
+
+/* =================================
+   PAGE ENTRANCE TRANSITION
+================================= */
+
+@keyframes gameEnter {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.96);
+        filter: blur(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+
+}
+
+
+/* =================================
+   PAGE EXIT TRANSITION
+================================= */
+
+body.page-exit {
+    animation: gameExit 0.4s ease forwards;
+
+    pointer-events: none;
+}
+
+@keyframes gameExit {
+
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+}
+
+
+/* =================================
+   TABLET AND MOBILE
+================================= */
+
+@media (max-width: 700px) {
+
+    .game-header {
+        padding: 10px 12px;
+    }
+
+    .game-header h1 {
+        display: none;
+    }
+
+    .game-button {
+        padding: 10px 14px;
+
+        font-size: 12px;
+    }
+
+}
+
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .game-container,
+    body.page-exit {
+        animation: none;
+    }
+
+    .game-button {
+        transition: none;
+    }
+
+}/* =================================
+   GAME NAVIGATION BUTTONS
+================================= */
+
+.game-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+
+/* FINAL EXAMINATION BUTTON */
+
+.exam-button {
+    background: #151515;
+    color: #ffffff;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.exam-button:hover {
+    background: #C80003;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 6px 20px #C8000340;
+}
+
+
+.exam-button:active {
+    transform: scale(0.95);
+}
+
+
+/* RESPONSIVE NAVIGATION */
+
+@media (max-width: 950px) {
+
+    .game-header h1 {
+        display: none;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .game-header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .game-navigation {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .game-button {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+}
