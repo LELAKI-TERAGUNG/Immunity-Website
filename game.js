@@ -1,179 +1,200 @@
-/* =================================
-   SELECT GAME ELEMENTS
-================================= */
+// ===================================
+// GAME ELEMENTS
+// ===================================
 
-const game = document.getElementById("godot-game");
+const gameContainer = document.getElementById("game-container");
 
-const fullscreenButton =
-    document.getElementById("fullscreen-button");
+const player = document.getElementById("player");
 
-const backButton =
-    document.getElementById("back-button");
+const fullscreenButton = document.getElementById("expand");
 
-
-/* =================================
-   CLICK SOUND
-================================= */
-
-const clickSound = new Audio("assets/click.wav");
-
-clickSound.volume = 0.5;
-
-function playClickSound() {
-
-    let soundEnabled = true;
-
-    try {
-
-        soundEnabled =
-            localStorage.getItem("immunity-sound") !== "off";
-
-    } catch (error) {
-
-        console.warn("Sound preference unavailable.");
-
-    }
-
-    if (!soundEnabled) return;
-
-    clickSound.currentTime = 0;
-
-    clickSound.play().catch(() => {});
-
-}
+const exitButton = document.getElementById("exit-fullscreen");
 
 
-/* =================================
-   FULLSCREEN GAME
-================================= */
+// ===================================
+// ENTER FULLSCREEN
+// ===================================
 
 fullscreenButton.addEventListener("click", async () => {
 
-    playClickSound();
+    // Immediately expand the game
+    gameContainer.classList.add("expanded");
 
     try {
 
-        if (game.requestFullscreen &&
-            document.fullscreenEnabled) {
+        if (gameContainer.requestFullscreen) {
 
-            await game.requestFullscreen();
+            await gameContainer.requestFullscreen();
 
-            game.focus();
+        } else if (gameContainer.webkitRequestFullscreen) {
+
+            await gameContainer.webkitRequestFullscreen();
 
         } else {
 
-            window.open("game/index.html", "_blank");
+            console.log("Using window fullscreen mode.");
 
         }
 
     } catch (error) {
 
-        console.warn("Fullscreen unavailable.", error);
-
-        alert("Fullscreen is unavailable in this browser.");
+        // Keep the expanded view if fullscreen is blocked
+        console.warn("Using backup fullscreen mode.", error);
 
     }
 
-});
-
-
-/* =================================
-   RETURN KEYBOARD CONTROL TO GAME
-================================= */
-
-game.addEventListener("load", () => {
-
-    game.focus();
+    // Return keyboard control to the game
+    player.focus();
 
 });
 
 
-/* =================================
-   BACK BUTTON TRANSITION
-================================= */
+// ===================================
+// EXIT FULLSCREEN
+// ===================================
 
-backButton.addEventListener("click", (event) => {
+async function exitFullscreen() {
 
-    // Preserve normal browser shortcuts.
+    try {
+
+        if (document.fullscreenElement) {
+
+            await document.exitFullscreen();
+
+        } else if (document.webkitFullscreenElement) {
+
+            await document.webkitExitFullscreen();
+
+        }
+
+    } catch (error) {
+
+        console.warn("Unable to exit fullscreen.", error);
+
+    }
+
+    gameContainer.classList.remove("expanded");
+
+    player.focus();
+
+}
+
+exitButton.addEventListener("click", exitFullscreen);
+
+
+// ===================================
+// DETECT BROWSER FULLSCREEN EXIT
+// ===================================
+
+function checkFullscreen() {
 
     if (
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.metaKey ||
-        event.altKey
+        !document.fullscreenElement &&
+        !document.webkitFullscreenElement
     ) {
-        return;
+
+        gameContainer.classList.remove("expanded");
+
     }
 
-    event.preventDefault();
+}
 
-    playClickSound();
+document.addEventListener(
+    "fullscreenchange",
+    checkFullscreen
+);
 
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+document.addEventListener(
+    "webkitfullscreenchange",
+    checkFullscreen
+);
 
-    document.body.classList.add("page-exit");
 
-    setTimeout(() => {
+// ===================================
+// ESCAPE KEY SUPPORT
+// ===================================
 
-        window.location.href = "level-two.html";
+function handleEscape(event) {
 
-    }, reducedMotion ? 0 : 400);
+    if (
+        event.key === "Escape" &&
+        gameContainer.classList.contains("expanded") &&
+        !document.fullscreenElement &&
+        !document.webkitFullscreenElement
+    ) {
+
+        exitFullscreen();
+
+    }
+
+}
+
+document.addEventListener("keydown", handleEscape);
+
+
+// Detect Escape inside the Godot game
+
+player.addEventListener("load", () => {
+
+    if (player.contentDocument) {
+
+        player.contentDocument.addEventListener(
+            "keydown",
+            handleEscape,
+            true
+        );
+
+    }
 
 });
 
 
-/* =================================
-   RESTORE PAGE WHEN RETURNING
-================================= */
+// ===================================
+// PAGE TRANSITION
+// ===================================
+
+const navigationLinks = document.querySelectorAll("header a");
+
+navigationLinks.forEach(link => {
+
+    link.addEventListener("click", event => {
+
+        if (
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.metaKey ||
+            event.altKey
+        ) {
+            return;
+        }
+
+        if (
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+
+        document.body.classList.add("leaving");
+
+        setTimeout(() => {
+
+            window.location.href = link.href;
+
+        }, 220);
+
+    });
+
+});
+
+
+// Restore the page when returning
 
 window.addEventListener("pageshow", () => {
 
-    document.body.classList.remove("page-exit");
-
-});
-
-/* =================================
-   GO TO FINAL EXAMINATION
-================================= */
-
-const examButton =
-    document.getElementById("exam-button");
-
-examButton.addEventListener("click", (event) => {
-
-    if (
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.metaKey ||
-        event.altKey
-    ) {
-        return;
-    }
-
-    event.preventDefault();
-
-    // Play existing click sound
-
-    playClickSound();
-
-    // Check animation preference
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    // Start page transition
-
-    document.body.classList.add("page-exit");
-
-    // Open examination page
-
-    setTimeout(() => {
-
-        window.location.href = "final-examination.html";
-
-    }, reducedMotion ? 0 : 400);
+    document.body.classList.remove("leaving");
 
 });

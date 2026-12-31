@@ -1,200 +1,62 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
 
-    <title>Actions of Antibodies | Immunity Game</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Actions of Antibodies | Immunity</title>
+
+    <link rel="stylesheet" href="game-player.css">
 
     <script src="tracking.js" defer></script>
+    <script src="game-player.js" defer></script>
+</head>
 
-    <style>
-      /* ==========================
-           GENERAL LAYOUT
-        ========================== */
+<body>
 
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
+    <header>
 
-      body {
-        background: #000000;
-        font-family: Arial, sans-serif;
-        height: 100vh;
-        height: 100dvh;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-      }
-
-      /* ==========================
-           GAME HEADER
-        ========================== */
-
-      .game-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: #ffffff;
-        padding: 12px 30px;
-        border-bottom: 4px solid #c80003;
-        gap: 15px;
-      }
-
-      .game-header h1 {
-        font-size: 20px;
-        color: #151515;
-        text-align: center;
-      }
-
-      .game-header h1 span {
-        color: #c80003;
-      }
-
-      /* ==========================
-           BUTTONS
-        ========================== */
-
-      .game-button {
-        background: #c80003;
-        color: white;
-        border: none;
-        padding: 12px 20px;
-        border-radius: 10px;
-        font-size: 14px;
-        font-weight: bold;
-        text-decoration: none;
-        cursor: pointer;
-        transition: 0.3s ease;
-      }
-
-      .game-button:hover {
-        background: #940002;
-        transform: translateY(-3px);
-        box-shadow: 0 5px 15px #c8000340;
-      }
-
-      /* ==========================
-           GODOT GAME CONTAINER
-        ========================== */
-
-      .game-container {
-        flex: 1;
-        width: 100%;
-        min-height: 0;
-        background: black;
-        animation: gameEnter 0.7s ease;
-      }
-
-      .game-container iframe {
-        width: 100%;
-        height: 100%;
-        border: none;
-        display: block;
-      }
-
-      /* ==========================
-           PAGE TRANSITION
-        ========================== */
-
-      @keyframes gameEnter {
-        from {
-          opacity: 0;
-          transform: scale(0.97);
-        }
-
-        to {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-
-      /* ==========================
-           MOBILE RESPONSIVE
-        ========================== */
-
-      @media (max-width: 700px) {
-        .game-header {
-          padding: 10px 12px;
-        }
-
-        .game-header h1 {
-          display: none;
-        }
-
-        .game-button {
-          padding: 10px 14px;
-          font-size: 12px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .game-container {
-          animation: none;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <!-- GAME HEADER -->
-
-    <header class="game-header">
-      <a href="level-two.html" class="game-button"> ← BACK </a>
-
-      <h1><span>11.2</span> Actions of Antibodies</h1>
-
-      <!-- RIGHT NAVIGATION BUTTONS -->
-
-      <div class="game-navigation">
-        <button class="game-button" id="fullscreen-button" type="button">
-          ⛶ FULLSCREEN
-        </button>
-
-        <a
-          href="final-examination.html"
-          class="game-button exam-button"
-          id="exam-button"
-        >
-          GO TO FINAL EXAMINATION →
+        <a href="level-two.html" class="back">
+            ← BACK TO LESSON
         </a>
-      </div>
+
+        <h1>
+            <span>11.2</span> Actions of Antibodies
+        </h1>
+
+        <div class="game-navigation">
+
+            <button id="expand" type="button">
+                ⛶ FULLSCREEN
+            </button>
+
+            <a href="final-examination.html"
+               class="exam-button">
+                GO TO FINAL EXAMINATION →
+            </a>
+
+        </div>
+
     </header>
 
-    <!-- GODOT GAME -->
+    <main id="game-container">
 
-    <main class="game-container">
-      <iframe
-        id="godot-game"
-        src="game/index.html"
-        title="Actions of Antibodies Game"
-        allow="autoplay; fullscreen; gamepad"
-        allowfullscreen
-      >
-      </iframe>
+        <iframe
+            id="player"
+            src="game/index.html"
+            title="Actions of Antibodies Game"
+            allow="autoplay; fullscreen; gamepad"
+            allowfullscreen>
+        </iframe>
+
+        <button id="exit-fullscreen" type="button">
+            ✕ EXIT FULLSCREEN
+        </button>
+
     </main>
 
-    <!-- FULLSCREEN JAVASCRIPT -->
-
-    <script>
-      async function openFullscreen() {
-        const game = document.getElementById("godot-game");
-
-        try {
-          if (game.requestFullscreen) {
-            await game.requestFullscreen();
-
-            game.focus();
-          } else {
-            window.open("game/index.html", "_blank");
-          }
-        } catch (error) {
-          alert("Fullscreen is unavailable in this browser.");
-        }
-      }
-    </script>
-  </body>
+</body>
 </html>

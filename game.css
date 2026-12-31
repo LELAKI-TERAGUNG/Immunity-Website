@@ -1,309 +1,209 @@
-/* =================================
-   GENERAL SETTINGS
-================================= */
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
-
+[hidden] {
+  display: none !important;
+}
 body {
-    background: #000000;
-
-    font-family: Arial, sans-serif;
-
-    height: 100vh;
-    height: 100dvh;
-
-    display: flex;
-    flex-direction: column;
-
-    overflow: hidden;
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  background: #0d0c12;
+  color: #21171a;
+  font-family: system-ui, sans-serif;
+}
+header,
+nav,
+button,
+a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  justify-content: space-between;
+  padding: max(8px, env(safe-area-inset-top)) clamp(12px, 2vw, 42px) 8px;
+  background: white;
+  border-bottom: 3px solid #c80003;
+}
+h1 {
+  font-size: clamp(16px, 1.5vw, 21px);
+  margin: 0;
+}
+h1 span {
+  color: #c80003;
+  margin-right: 0.35em;
+}
+button,
+a {
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  font:
+    680 14px system-ui,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.back {
+  color: #21171a;
+}
+.back:hover {
+  color: #c80003;
+}
+button,
+.exam {
+  border: 0;
+  border-radius: 9px;
+  padding: 0 14px;
+  background: #c80003;
+  color: white;
+}
+.exam {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+.exam:hover {
+  background: #a30003;
+}
+button {
+  background: #21171a;
+}
+button:hover {
+  background: #48363c;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+:focus-visible {
+  outline: 3px solid #4285ef;
+  outline-offset: 2px;
+}
+main {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  background: black;
+}
+iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
-
-/* =================================
-   GAME HEADER
-================================= */
-
-.game-header {
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-
-    background: #ffffff;
-
-    padding: 12px 30px;
-
-    border-bottom: 4px solid #C80003;
-
-    gap: 15px;
-
-    z-index: 10;
+/* The same player fills the browser window even when native fullscreen is blocked. */
+main.expanded {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  animation: none;
 }
-
-.game-header h1 {
-    font-size: 20px;
-    font-weight: 800;
-
-    color: #151515;
-
-    text-align: center;
+main:fullscreen {
+  width: 100%;
+  height: 100%;
 }
-
-.game-header h1 span {
-    color: #C80003;
+#exit-game-view {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  min-height: 36px;
+  color: white;
+  border: 1px solid #ffffff70;
+  background: #15151ccc;
+  font-size: 13px;
 }
-
-
-/* =================================
-   GAME BUTTONS
-================================= */
-
-.game-button {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    background: #C80003;
-
-    color: white;
-
-    border: none;
-    border-radius: 10px;
-
-    padding: 12px 20px;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    text-decoration: none;
-
-    cursor: pointer;
-
-    transition:
-        background 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
+#exit-game-view:hover,
+#exit-game-view:focus-visible {
+  background: #aa0003;
 }
-
-
-/* BUTTON HOVER */
-
-.game-button:hover {
-    background: #940002;
-
-    transform: translateY(-3px);
-
-    box-shadow: 0 5px 15px #C8000340;
+#view-message {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  color: white;
+  background: #16141aee;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  pointer-events: none;
 }
-
-
-/* BUTTON CLICK */
-
-.game-button:active {
-    transform: scale(0.95);
+#view-message:empty {
+  display: none;
 }
-
-
-/* =================================
-   GODOT GAME CONTAINER
-================================= */
-
-.game-container {
-    flex: 1;
-
-    width: 100%;
-    min-height: 0;
-
-    position: relative;
-
-    background: #000000;
-
-    overflow: hidden;
-
-    animation: gameEnter 0.8s ease both;
-}
-
-
-/* GODOT GAME DISPLAY */
-
-#godot-game {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    border: none;
-
-    background: #000000;
-}
-
-
-/* =================================
-   FULLSCREEN MODE
-================================= */
-
-#godot-game:fullscreen {
-    width: 100vw;
-    height: 100vh;
-
-    background: black;
-}
-
-
-/* =================================
-   PAGE ENTRANCE TRANSITION
-================================= */
-
-@keyframes gameEnter {
-
-    0% {
-        opacity: 0;
-        transform: scale(0.96);
-        filter: blur(8px);
-    }
-
-    100% {
-        opacity: 1;
-        transform: scale(1);
-        filter: blur(0);
-    }
-
-}
-
-
-/* =================================
-   PAGE EXIT TRANSITION
-================================= */
-
-body.page-exit {
-    animation: gameExit 0.4s ease forwards;
-
-    pointer-events: none;
-}
-
-@keyframes gameExit {
-
+@media (prefers-reduced-motion: no-preference) {
+  main {
+    animation: arrival 0.43s ease-out;
+  }
+  body.leaving main {
+    animation: departure 0.22s ease-in forwards;
+  }
+  @keyframes arrival {
     from {
-        opacity: 1;
-        transform: scale(1);
+      opacity: 0;
     }
-
     to {
-        opacity: 0;
-        transform: scale(0.97);
+      opacity: 1;
     }
-
+  }
+  @keyframes departure {
+    to {
+      opacity: 0;
+    }
+  }
 }
-
-
-/* =================================
-   TABLET AND MOBILE
-================================= */
-
-@media (max-width: 700px) {
-
-    .game-header {
-        padding: 10px 12px;
-    }
-
-    .game-header h1 {
-        display: none;
-    }
-
-    .game-button {
-        padding: 10px 14px;
-
-        font-size: 12px;
-    }
-
+@media (max-width: 900px) {
+  h1 {
+    display: none;
+  }
 }
-
-
-/* =================================
-   REDUCED MOTION
-================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .game-container,
-    body.page-exit {
-        animation: none;
-    }
-
-    .game-button {
-        transition: none;
-    }
-
-}/* =================================
-   GAME NAVIGATION BUTTONS
-================================= */
-
-.game-navigation {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 12px;
+@media (max-width: 560px) {
+  header,
+  nav {
+    gap: 6px;
+  }
+  button,
+  a,
+  .exam {
+    font-size: 12px;
+    padding: 4px 7px;
+    text-align: center;
+  }
+  button {
+    flex-shrink: 0;
+  }
+  .exam {
+    text-transform: none;
+  }
+  .back {
+    padding-inline: 0;
+  }
+  svg {
+    display: none;
+  }
 }
-
-
-/* FINAL EXAMINATION BUTTON */
-
-.exam-button {
-    background: #151515;
-    color: #ffffff;
-
-    transition:
-        background 0.3s ease,
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-
-.exam-button:hover {
-    background: #C80003;
-
-    transform: translateY(-3px);
-
-    box-shadow: 0 6px 20px #C8000340;
-}
-
-
-.exam-button:active {
-    transform: scale(0.95);
-}
-
-
-/* RESPONSIVE NAVIGATION */
-
-@media (max-width: 950px) {
-
-    .game-header h1 {
-        display: none;
-    }
-
-}
-
-@media (max-width: 600px) {
-
-    .game-header {
-        flex-wrap: wrap;
-        gap: 10px;
-        padding: 10px;
-    }
-
-    .game-navigation {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-
-    .game-button {
-        padding: 10px 12px;
-        font-size: 11px;
-    }
-
+@media (max-height: 500px) {
+  header {
+    padding-block: 3px;
+  }
+  button,
+  a {
+    min-height: 34px;
+  }
 }
