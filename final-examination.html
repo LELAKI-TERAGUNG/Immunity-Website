@@ -1,120 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Final Examination | Immunity in Humans</title>
-
-    <link rel="stylesheet"
-          href="final-examination.css">
-
-    <script src="script.js" defer></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c80003">
+  <title>Final Examination | Immunity in Humans</title>
+  <link rel="stylesheet" href="final-examination.css">
+  <script src="tracking.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <header class="exam-header">
+    <nav aria-label="Chapter navigation">
+      <a href="game.html" class="exam-nav-button">← Back to game</a>
+      <div class="exam-brand">
+        <img src="assets/logo.svg" alt="" width="44" height="44">
+        <span>Immunity</span>
+      </div>
+      <a href="index.html" class="exam-nav-button">Home</a>
+    </nav>
+  </header>
 
-    <!-- WEBSITE HEADER -->
+  <main class="exam-main">
+    <div class="exam-heading">
+      <div>
+        <p class="exam-eyebrow">Form 4 Biology · Chapter 11</p>
+        <h1>Final <span>Examination</span></h1>
+        <p class="exam-description">Immunity in Humans</p>
+      </div>
+      <p class="exam-information">15 questions <span>·</span> 15 marks</p>
+    </div>
 
-    <header class="exam-header">
+    <div class="exam-instructions">
+      <p>Leave the prefilled <strong>Session ID</strong> unchanged. If it is blank, ask your teacher for help before answering.</p>
+      <div class="exam-fallback">
+        <!-- tracking.js supplies the same student's link here. -->
+        <a>Open Google Form directly ↗</a>
+      </div>
+    </div>
+    <section class="exam-container" aria-label="Examination form">
+      <!-- Leave src empty in the markup. tracking.js supplies a personalised URL. -->
+      <iframe class="google-form" title="Final Examination — Immunity in Humans"></iframe>
+      <div class="exam-setup">
+        <p>Waiting for your exam link. If the form does not appear, check your registration or ask your teacher for help.</p>
+        <a href="registration.html">Check registration →</a>
+      </div>
+    </section>
 
-        <a href="game.html" class="exam-nav-button">
-
-            ← BACK TO GAME
-
-        </a>
-
-        <div class="exam-brand">
-
-            <img src="assets/logo.svg"
-                 alt="Immunity Logo">
-
-            <span>IMMUNITY</span>
-
-        </div>
-
-        <a href="index.html" class="exam-nav-button">
-
-            HOME
-
-        </a>
-
-    </header>
-
-
-    <!-- MAIN EXAMINATION SECTION -->
-
-    <main class="exam-main">
-
-        <div class="exam-heading">
-
-            <p class="exam-eyebrow">
-
-                FORM 4 BIOLOGY · CHAPTER 11
-
-            </p>
-
-            <h1>
-
-                FINAL <span>EXAMINATION</span>
-
-            </h1>
-
-            <div class="exam-line"></div>
-
-            <p class="exam-description">
-
-                Immunity in Humans
-
-            </p>
-
-            <p class="exam-information">
-
-                15 Questions • 15 Marks
-
-            </p>
-
-        </div>
-
-
-        <!-- GOOGLE FORM -->
-
-        <section class="exam-container">
-
-            <iframe
-                src="https://docs.google.com/forms/d/e/1FAIpQLSc1VWmgKc5eD0BAeDdiI3Stauykrtx4l85jMZsRSRQYe6IbIA/viewform?usp=dialog?embedded=true"
-                title="Final Examination — Immunity in Humans"
-                class="google-form">
-
-                Loading examination...
-
-            </iframe>
-
-        </section>
-
-
-        <!-- BACKUP LINK -->
-
-        <div class="exam-fallback">
-
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1VWmgKc5eD0BAeDdiI3Stauykrtx4l85jMZsRSRQYe6IbIA/viewform?usp=publish-editor
-               target="_blank"
-               rel="noopener noreferrer">
-
-                Having trouble loading the examination?
-                Open in a new tab ↗
-
-            </a>
-
-        </div>
-
-    </main>
-
+    <div class="conclusion-navigation">
+      <p>Click <strong>Submit</strong> inside Google Forms and wait for confirmation before continuing.
+        If you opened the form directly, use your browser’s Back button to return here.</p>
+      <a href="conclusion.html" class="exam-nav-button">Go to conclusion →</a>
+    </div>
+  </main>
 </body>
-
 </html>

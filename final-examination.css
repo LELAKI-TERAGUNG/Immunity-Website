@@ -1,327 +1,105 @@
-/* =================================
-   GENERAL SETTINGS
-================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* Standalone exam layout using the site's white, red and black palette. */
+:root {
+  --red: #c80003;
+  --ink: #19191e;
+  --line: #dedee4;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: #f7f7f9;
 }
-
-body {
-    font-family: Arial, sans-serif;
-
-    background: #F7F7F7;
-
-    color: #151515;
-
-    min-height: 100vh;
-
-    overflow-x: hidden;
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+body { line-height: 1.5; }
+a { color: #ab0003; font-weight: 700; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid #1262a2; outline-offset: 5px; }
+.exam-header { background: white; border-bottom: 4px solid var(--red); }
+.exam-header nav, .exam-main { width: min(1200px, 92%); margin: auto; }
+.exam-header nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 14px 0;
 }
-
-
-/* =================================
-   HEADER
-================================= */
-
-.exam-header {
-    display: flex;
-
-    justify-content: space-between;
-    align-items: center;
-
-    background: #FFFFFF;
-
-    padding: 15px 5%;
-
-    border-bottom: 4px solid #C80003;
-
-    box-shadow: 0 4px 20px #00000010;
-
-    gap: 15px;
+.exam-header a:first-child { justify-self: start; }
+.exam-header a:last-child { justify-self: end; }
+.exam-brand, .exam-heading, .exam-instructions, .conclusion-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
 }
-
-
-/* LOGO */
-
 .exam-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  gap: 10px;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  font-weight: 950;
+  letter-spacing: .08em;
 }
-
-.exam-brand img {
-    width: 48px;
-    height: 48px;
-}
-
-.exam-brand span {
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    color: #C80003;
-}
-
-
-/* =================================
-   NAVIGATION BUTTONS
-================================= */
-
 .exam-nav-button {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    padding: 13px 22px;
-
-    background: #C80003;
-
-    color: white;
-
-    border-radius: 10px;
-
-    text-decoration: none;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    transition: 0.3s ease;
+  display: inline-block;
+  padding: .75rem 1.2rem;
+  border-radius: .65rem;
+  background: var(--red);
+  color: white;
+  font-size: .85rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform .18s, background-color .18s;
 }
-
-.exam-nav-button:hover {
-    background: #151515;
-
-    transform: translateY(-3px);
-
-    box-shadow: 0 6px 20px #00000025;
-}
-
-.exam-nav-button:active {
-    transform: scale(0.95);
-}
-
-
-/* =================================
-   EXAMINATION HEADING
-================================= */
-
-.exam-main {
-    width: min(1200px, 94%);
-
-    margin: 0 auto;
-
-    padding: 35px 0;
-
-    animation: examEnter 0.8s ease both;
-}
-
-.exam-heading {
-    text-align: center;
-
-    margin-bottom: 28px;
-}
-
+.exam-nav-button:hover { background: #9f0003; transform: translateY(-2px); }
+.exam-main { padding: clamp(22px, 4vw, 48px) 0 42px; }
 .exam-eyebrow {
-    font-size: 13px;
-    font-weight: 800;
-
-    letter-spacing: 3px;
-
-    color: #C80003;
-
-    margin-bottom: 12px;
+  font-size: .8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: var(--red);
 }
-
-.exam-heading h1 {
-    font-size: clamp(28px, 4vw, 60px);
-
-    font-weight: 900;
-
-    letter-spacing: -1px;
-
-    line-height: 1.1;
+h1 {
+  font-weight: 950;
+  letter-spacing: -.045em;
+  font-size: clamp(1.8rem, 4.7vw, 3.8rem);
+  line-height: 1.05;
+  margin: .35rem 0;
+  text-transform: uppercase;
 }
-
-.exam-heading h1 span {
-    color: #C80003;
-}
-
-.exam-line {
-    width: 80px;
-    height: 5px;
-
-    background: #C80003;
-
-    margin: 18px auto;
-
-    border-radius: 10px;
-}
-
-.exam-description {
-    font-size: 22px;
-    font-weight: 700;
-}
-
-.exam-information {
-    margin-top: 8px;
-
-    font-size: 16px;
-
-    color: #555555;
-}
-
-
-/* =================================
-   GOOGLE FORM CONTAINER
-================================= */
-
+h1 span, .exam-information span { color: var(--red); }
+.exam-description { color: #53535e; font-weight: 600; font-size: 1.15rem; }
+.exam-information { font-weight: 800; white-space: nowrap; }
+.exam-instructions { margin: 20px 0 14px; font-size: .96rem; }
+.exam-fallback { flex-shrink: 0; }
+.exam-fallback a:not([href]), .google-form:not([src]),
+.google-form[src] + .exam-setup { display: none; }
 .exam-container {
-    width: 100%;
-
-    background: #ffffff;
-
-    border-radius: 24px;
-
-    overflow: hidden;
-
-    border: 2px solid #EAEAEA;
-
-    box-shadow: 0 15px 50px #00000012;
+  overflow: hidden;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px #19191e0d;
 }
-
-.google-form {
-    display: block;
-
-    width: 100%;
-
-    height: 85vh;
-    height: 85dvh;
-
-    min-height: 650px;
-
-    border: none;
+.google-form { display: block; width: 100%; height: 85vh; height: 85dvh; border: 0; }
+.exam-setup { padding: 32px; }
+.exam-setup p { margin-bottom: .75rem; }
+.conclusion-navigation { margin-top: 24px; }
+.conclusion-navigation p { max-width: 69ch; }
+@media (max-width: 760px) {
+  .exam-brand span { display: none; }
+  .exam-brand img { width: 32px; height: 32px; }
+  .exam-nav-button { font-size: .75rem; padding: .75rem .65rem; }
+  .exam-heading, .exam-instructions, .conclusion-navigation {
+    flex-direction: column;
+    gap: .6rem;
+    align-items: flex-start;
+  }
+  .conclusion-navigation a { width: 100%; text-align: center; padding: 1rem; }
+  .exam-container { border-radius: 9px; }
 }
-
-
-/* =================================
-   BACKUP LINK
-================================= */
-
-.exam-fallback {
-    text-align: center;
-
-    margin-top: 25px;
-}
-
-.exam-fallback a {
-    color: #555555;
-
-    font-size: 14px;
-
-    text-decoration: none;
-
-    transition: color 0.3s ease;
-}
-
-.exam-fallback a:hover {
-    color: #C80003;
-
-    text-decoration: underline;
-}
-
-
-/* =================================
-   CINEMATIC PAGE TRANSITION
-================================= */
-
-@keyframes examEnter {
-
-    from {
-        opacity: 0;
-
-        transform: translateY(35px);
-
-        filter: blur(6px);
-    }
-
-    to {
-        opacity: 1;
-
-        transform: translateY(0);
-
-        filter: blur(0);
-    }
-
-}
-
-.exam-main.page-leave {
-    animation: examExit 0.26s ease forwards;
-}
-
-@keyframes examExit {
-
-    to {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-
-}
-
-
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
-
-@media (max-width: 700px) {
-
-    .exam-header {
-        padding: 12px;
-    }
-
-    .exam-brand span {
-        display: none;
-    }
-
-    .exam-brand img {
-        width: 36px;
-        height: 36px;
-    }
-
-    .exam-nav-button {
-        padding: 10px 12px;
-        font-size: 11px;
-    }
-
-    .exam-main {
-        width: 96%;
-        padding: 25px 0;
-    }
-
-    .exam-container {
-        border-radius: 14px;
-    }
-
-    .exam-description {
-        font-size: 18px;
-    }
-
-    .exam-eyebrow {
-        font-size: 11px;
-        letter-spacing: 2px;
-    }
-
-}
-
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .exam-main,
-    .exam-main.page-leave {
-        animation: none;
-    }
-
+@media (prefers-reduced-motion: no-preference) {
+  .exam-main { animation: enter-exam .38s ease-out both; }
+  @keyframes enter-exam {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
 }

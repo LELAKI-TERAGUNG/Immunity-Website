@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Conclusion | Immunity in Humans</title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="conclusion.css" />
+
+    <!-- STUDENT PROGRESS TRACKING -->
+
+    <script src="tracking.js" defer></script>
+
+    <!-- CONCLUSION JAVASCRIPT -->
+
+    <script src="conclusion.js" defer></script>
+  </head>
+
+  <body>
+    <!-- =================================
+         WEBSITE HEADER
+    ================================== -->
+
+    <header>
+      <div class="bar">
+        <!-- BACK TO EXAMINATION -->
+
+        <a class="back" href="final-examination.html"> ← Back to Exam </a>
+
+        <!-- PAGE TITLE -->
+
+        <h1>
+          Chapter 11
+          <span>Conclusion</span>
+        </h1>
+
+        <!-- FINISH AND SAVE STUDENT RESULTS -->
+
+        <a class="home" data-finish href="index.html"> FINISH & GO HOME </a>
+      </div>
+    </header>
+
+    <!-- =================================
+         MAIN CONCLUSION SECTION
+    ================================== -->
+
+    <main>
+      <!-- INSTRUCTIONS -->
+
+      <div class="instructions">
+        <p id="hint">
+          Select a defence column to hear its explanation. Select it again to
+          pause.
+        </p>
+
+        <button
+          id="zoom"
+          type="button"
+          aria-pressed="false"
+          aria-controls="diagram"
+        >
+          Enlarge Image
+        </button>
+      </div>
+
+      <!-- =================================
+             INTERACTIVE INFOGRAPHIC
+        ================================== -->
+
+      <div class="viewport" id="diagram">
+        <div class="poster">
+          <!-- MAIN IMAGE -->
+
+          <img
+            src="assets/main-image.png"
+            width="1672"
+            height="941"
+            alt="Immunity in Humans. The three lines of body defence and the five actions of antibodies."
+          />
+
+          <!-- FIRST LINE OF DEFENCE -->
+
+          <button
+            type="button"
+            class="column"
+            data-track="1"
+            aria-label="First line of defence audio"
+            aria-pressed="false"
+          ></button>
+
+          <!-- SECOND LINE OF DEFENCE -->
+
+          <button
+            type="button"
+            class="column"
+            data-track="2"
+            aria-label="Second line of defence audio"
+            aria-pressed="false"
+          ></button>
+
+          <!-- THIRD LINE OF DEFENCE -->
+
+          <button
+            type="button"
+            class="column"
+            data-track="3"
+            aria-label="Third line of defence audio"
+            aria-pressed="false"
+          ></button>
+        </div>
+      </div>
+
+      <!-- =================================
+             AUDIO CONTROLS
+        ================================== -->
+
+      <section class="listen" aria-label="Audio explanations">
+        <div class="choices">
+          <button type="button" data-track="1" aria-pressed="false">
+            First Defence
+          </button>
+
+          <button type="button" data-track="2" aria-pressed="false">
+            Second Defence
+          </button>
+
+          <button type="button" data-track="3" aria-pressed="false">
+            Third Defence
+          </button>
+        </div>
+
+        <!-- SINGLE AUDIO PLAYER -->
+
+        <audio
+          id="player"
+          controls
+          preload="metadata"
+          src="assets/sound1.mp3"
+          aria-label="First line of defence"
+        >
+          Your browser does not support audio.
+        </audio>
+      </section>
+
+      <!-- AUDIO STATUS -->
+
+      <p id="status" role="status">Ready to play the first line of defence.</p>
+
+      <!-- =================================
+             CHAPTER SUMMARY
+        ================================== -->
+
+      <details>
+        <summary>Read the Chapter Summary</summary>
+
+        <p>
+          Immunity is the body’s ability to defend itself against infection. An
+          antigen triggers an immune response. An antibody recognises and binds
+          to a specific antigen.
+        </p>
+
+        <h2>11.1 Body Defence</h2>
+
+        <ol>
+          <li>
+            <strong>First line.</strong>
+
+            Skin and mucous membranes help keep pathogens out. Lysozyme and
+            stomach acid help destroy microbes. Blood clotting seals breaks in
+            the skin.
+          </li>
+
+          <li>
+            <strong>Second line.</strong>
+
+            Inflammation and fever help the body fight infection. Phagocytes
+            engulf and digest pathogens.
+          </li>
+
+          <li>
+            <strong>Third line.</strong>
+
+            Lymphocytes respond to specific antigens. Memory cells help the body
+            respond faster if the same pathogen returns.
+          </li>
+        </ol>
+
+        <h2>11.2 Actions of Antibodies</h2>
+
+        <p>
+          Neutralisation blocks harmful effects. Agglutination clumps pathogens
+          together. Precipitation forms insoluble complexes with dissolved
+          antigens. Opsonisation marks pathogens for phagocytes. Antibodies can
+          also activate complement proteins that cause lysis of susceptible
+          cells.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>
