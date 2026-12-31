@@ -334,3 +334,223 @@ body {
 @media(prefers-reduced-motion:reduce){.quiz-stage.stage-enter,.quiz-stage.stage-leave{animation:none}}
 
 .model-answer:not([hidden]){display:block}.blank-input.answer-correct{border-color:#16a34a;background:#dcfce7}.blank-input.answer-incorrect{border-color:#e53935;background:#fee2e2}
+
+/* Stage 1 only: give the artwork more room on laptops. */
+#second-line-quiz:has(#stage-one:not([hidden])),
+body:has(#stage-one:not([hidden])) .site-nav {
+  max-width: 1280px;
+}
+
+#stage-one .scene-img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+#stage-one .question-card[data-tf] > p {
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.55;
+}
+
+#stage-one .tf-options {
+  gap: 12px;
+  margin-top: 18px;
+}
+
+#stage-one .tf-options label {
+  box-sizing: border-box;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+}
+
+#stage-one .tf-options label:has(input:checked) {
+  background: var(--rpg-yellow);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--rpg-black);
+}
+
+#stage-one .tf-options label:focus-within {
+  outline: 3px solid var(--rpg-blue);
+  outline-offset: 4px;
+}
+
+/* The two flexible rows centre the statement and answers beside the picture. */
+@media (min-width: 800px) {
+  #stage-one .question-card[data-tf] {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr);
+    grid-template-rows: auto 1fr auto auto 1fr auto;
+    column-gap: clamp(22px, 2.3vw, 36px);
+  }
+
+  #stage-one .question-title {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  #stage-one .pixel-frame {
+    grid-area: 2 / 1 / 6 / 2;
+    align-self: center;
+    margin: 0;
+    min-width: 0;
+  }
+
+  #stage-one .question-card[data-tf] > p {
+    grid-area: 3 / 2 / 4 / 3;
+  }
+
+  #stage-one .tf-options {
+    grid-area: 4 / 2 / 5 / 3;
+  }
+
+  #stage-one .question-card[data-tf] > .feedback {
+    grid-area: 6 / 1 / 7 / 3;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 799px) {
+  #stage-one .tf-options label {
+    flex: 1;
+    padding-inline: 6px;
+  }
+}
+/* =================================
+   BIGGER AND BOLDER STATEMENT
+================================= */
+
+#stage-one .question-card[data-tf] > p {
+
+    font-size: clamp(21px, 1.9vw, 30px);
+
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    color: #151515;
+
+    margin: 0;
+
+}
+
+
+/* STATEMENT HEADING */
+
+#stage-one .question-card[data-tf] > p > strong:first-child {
+
+    display: block;
+
+    font-family: "Press Start 2P", monospace;
+
+    font-size: clamp(14px, 1.2vw, 19px);
+
+    color: #1565C0;
+
+    text-transform: uppercase;
+
+    margin-bottom: 18px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* =================================
+   BIGGER TRUE AND FALSE BUTTONS
+================================= */
+
+#stage-one .tf-options {
+
+    display: flex;
+
+    gap: 18px;
+
+    margin-top: 28px;
+
+}
+
+#stage-one .tf-options label {
+
+    flex: 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: clamp(13px, 1.1vw, 17px);
+
+    padding: 18px 12px;
+
+    min-height: 60px;
+
+    transition: all 0.2s ease;
+
+}
+
+
+/* HOVER EFFECT */
+
+#stage-one .tf-options label:hover {
+
+    background: #FDD835;
+
+    transform: translateY(-4px);
+
+    box-shadow: 5px 7px 0 #212121;
+
+}
+
+
+/* SELECTED ANSWER */
+
+#stage-one .tf-options label:has(input:checked) {
+
+    background: #FDD835;
+
+    transform: translateY(2px);
+
+    box-shadow: 2px 2px 0 #212121;
+
+}
+
+
+/* BIGGER RADIO BUTTON */
+
+#stage-one .tf-options input[type="radio"] {
+
+    transform: scale(1.4);
+
+    margin-right: 6px;
+
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 799px) {
+
+    #stage-one .question-card[data-tf] > p {
+
+        font-size: 19px;
+
+        line-height: 1.5;
+
+    }
+
+    #stage-one .tf-options label {
+
+        font-size: 12px;
+
+        padding: 14px 8px;
+
+        min-height: 50px;
+
+    }
+
+}
