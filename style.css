@@ -3679,3 +3679,155 @@ body.page-level-two {
     animation: none;
   }
 }
+
+/* =================================
+   HOMEPAGE LEARNING OBJECTIVES
+   ================================= */
+
+.objectives-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.objectives-section .eyebrow {
+  margin-bottom: 16px;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+  margin-top: 28px;
+}
+
+.objective-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #3c0d09, #1a0503);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.objective-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--peach);
+  box-shadow: 0 0 30px rgba(255, 190, 135, 0.12);
+}
+
+.objective-code {
+  align-self: flex-start;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 190, 135, 0.08);
+  color: var(--peach);
+  font:
+    700 18px/1.3 "Courier New",
+    monospace;
+  letter-spacing: 0.08em;
+}
+
+.objective-card h3 {
+  margin: 18px 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ivory);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.objective-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.objective-list > li:not(.objective-group),
+.objective-item-head {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  column-gap: 6px;
+  align-items: baseline;
+}
+
+.objective-marker {
+  color: var(--peach);
+  font:
+    700 15px/1.55 "Courier New",
+    monospace;
+}
+
+.objective-group {
+  display: block;
+}
+
+.objective-sublist {
+  list-style: none;
+  margin: 6px 0 2px calc(2.6em + 6px);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.objective-sublist li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: #f3e0d6;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.objective-sublist li::before {
+  content: "-";
+  color: var(--peach);
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .objectives-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 680px) {
+  .objective-card {
+    padding: 20px;
+  }
+
+  .objective-card h3 {
+    font-size: 19px;
+  }
+
+  .objective-list {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .objective-card {
+    transition: none;
+  }
+
+  .objective-card:hover {
+    transform: none;
+  }
+}
